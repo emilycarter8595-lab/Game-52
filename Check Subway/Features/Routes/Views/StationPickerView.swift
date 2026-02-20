@@ -3,6 +3,7 @@ import SwiftUI
 struct StationPickerView: View {
     @Binding var selectedNames: [String]
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var stationsStore: StationsStore
 
     var body: some View {
         VStack(spacing: 0) {
@@ -16,8 +17,16 @@ struct StationPickerView: View {
 
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    ForEach(SubwayStations.all, id: \.self) { name in
-                        stationRow(name: name)
+                    let stationNames = Array(Set(stationsStore.stations.map(\.name))).sorted()
+                    if stationNames.isEmpty {
+                        Text("No stations available. Add some in the Archive first.")
+                            .font(.system(size: 15))
+                            .foregroundColor(Color(red: 0.5, green: 0.5, blue: 0.5))
+                            .padding(.top, 40)
+                    } else {
+                        ForEach(stationNames, id: \.self) { name in
+                            stationRow(name: name)
+                        }
                     }
                 }
             }
@@ -91,5 +100,6 @@ struct StationPickerView: View {
 }
 
 #Preview {
-    StationPickerView(selectedNames: .constant(["Komsomolskaya", "Krasnoselskaya"]))
+    StationPickerView(selectedNames: .constant(["Komsomolskaya"]))
+        .environmentObject(StationsStore())
 }

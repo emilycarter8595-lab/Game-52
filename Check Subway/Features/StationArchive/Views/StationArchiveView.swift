@@ -198,7 +198,7 @@ struct StationArchiveView: View {
                             .frame(width: 26, height: 26)
                     }
 
-                    Text("\(station.name) (Moscow)")
+                    Text("\(station.name)")
                         .font(.system(size: 14.86, weight: .semibold))
                         .foregroundColor(.white)
                         .lineLimit(1)
